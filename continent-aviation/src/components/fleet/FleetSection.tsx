@@ -96,7 +96,6 @@ export function FleetSection() {
                 <th scope="col" className="w-20 px-3 py-3"><span className="sr-only">Photo</span></th>
                 {th("model", "Aircraft")}
                 {th("kind", "Type", "hidden sm:table-cell")}
-                {th("operator", "Operator", "hidden md:table-cell")}
                 {th("seats", "Seats")}
                 <th scope="col" className="px-3 py-3"><span className="sr-only">Actions</span></th>
               </tr>
@@ -113,10 +112,9 @@ export function FleetSection() {
                       <button type="button" onClick={() => pick(a.id, true)} className="text-left font-serif text-[1.25rem] font-semibold leading-tight hover:text-[#0b6fb3] focus-visible:outline-2 focus-visible:outline-[#0b6fb3]">
                         {a.model}{a.count && a.count > 1 ? <span className="ml-1.5 font-sans text-[0.8rem] font-normal text-grey-deep">x {a.count}</span> : null}
                       </button>
-                      <span className="block text-[0.74rem] text-grey-deep sm:hidden">{a.kind} · {a.operator}</span>
+                      <span className="block text-[0.74rem] text-grey-deep sm:hidden">{a.kind}</span>
                     </th>
                     <td className="hidden px-3 py-2 sm:table-cell">{a.kind}</td>
-                    <td className="hidden px-3 py-2 md:table-cell">{a.operator}</td>
                     <td className="px-3 py-2 whitespace-nowrap"><span className="inline-flex items-center gap-1.5"><Users size={14} aria-hidden="true" className="text-[#0b6fb3]" />up to {a.seats}</span></td>
                     <td className="px-3 py-2 text-right">
                       <button type="button" onClick={() => pick(a.id, true)} className="text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-[#0b6fb3] underline-offset-4 hover:underline">Preview</button>

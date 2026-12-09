@@ -5,18 +5,21 @@ import { operators, type AircraftCategory } from "./operators";
  * named operator, and availability, configuration and price are confirmed by that operator per request.
  * Photos are real photographs of the TYPE (never of a specific aircraft offered), from Wikimedia Commons.
  */
-export type FleetKind = "Large jet" | "Turboprop" | "Helicopter";
-export const KINDS: FleetKind[] = ["Large jet", "Turboprop", "Helicopter"];
+export type FleetKind = "Large jet" | "Light & midsize jet" | "Turboprop" | "Helicopter";
+export const KINDS: FleetKind[] = ["Large jet", "Light & midsize jet", "Turboprop", "Helicopter"];
 
 export type FleetAircraft = {
   id: string;
   model: string;
   maker: string;
   kind: FleetKind;
+  /** Empty when the operator is named only in the private quote. */
   operatorId: string;
   operator: string;
-  /** Operator-stated "up to" passenger capacity. */
-  seats: number;
+  /** Operator-stated "up to" passenger capacity. Undefined when not yet confirmed. */
+  seats?: number;
+  /** Listed without seat numbers or counts (the cabin plan, when there is a seat figure, is still drawn from it). */
+  minimal?: boolean;
   count?: number;
   note?: string;
   image: string;
@@ -40,7 +43,7 @@ const META: Record<string, { id: string; maker: string; image: string; credit?: 
 
 const kindOf = (c: AircraftCategory): FleetKind => (c === "Helicopter" ? "Helicopter" : c === "Turboprop" ? "Turboprop" : "Large jet");
 
-export const fleet: FleetAircraft[] = operators.flatMap((o) =>
+const fromOperators: FleetAircraft[] = operators.flatMap((o) =>
   o.aircraft.map((a): FleetAircraft => {
     const m = META[a.model];
     return {
@@ -50,10 +53,25 @@ export const fleet: FleetAircraft[] = operators.flatMap((o) =>
   }),
 );
 
+/** Aircraft listed without an operator name, seat numbers or counts. Photos are of the TYPE. */
+const additional: FleetAircraft[] = [
+  ...([["a", 8], ["b", 9], ["c", 10], ["d", 12]] as const).map(([k, seats]): FleetAircraft => ({
+    id: `falcon2000-${k}`, model: `Dassault Falcon 2000 (Layout ${k.toUpperCase()})`, maker: "Dassault", kind: "Large jet", operatorId: "", operator: "", seats, minimal: true,
+    image: "/images/fleet/falcon2000lx.jpg", imageAlt: "A Dassault Falcon 2000 business jet on the ground", engines: "Twin turbofan",
+  })),
+  { id: "citation-xl", model: "Cessna Citation 560 XL", maker: "Cessna", kind: "Light & midsize jet", operatorId: "", operator: "", seats: 8, minimal: true,
+    image: "/images/fleet/citation-xl.jpg", imageAlt: "A Cessna Citation XLS+ business jet on the ground", credit: "Citation XL photo: AvconJetAustria, CC BY-SA 4.0", engines: "Twin turbofan" },
+  { id: "citation-ii", model: "Cessna Citation II", maker: "Cessna", kind: "Light & midsize jet", operatorId: "", operator: "", minimal: true,
+    image: "/images/fleet/citation-ii.jpg", imageAlt: "A Cessna 550 Citation II business jet on the ground", credit: "Citation II photo: Bidgee, CC BY-SA 3.0", engines: "Twin turbofan" },
+];
+
+export const fleet: FleetAircraft[] = [...fromOperators, ...additional];
+
 /** Representative drawing scale, so the size selector shows a smaller aircraft for a smaller class. */
 export const KIND_INFO: Record<FleetKind, { blurb: string; scale: number; aircraft: string }> = {
   Helicopter: { blurb: "Short hops, event and wedding transfers, and sites a jet cannot reach, subject to permissions and landing feasibility.", scale: 0.56, aircraft: "helicopter" },
   Turboprop: { blurb: "Efficient on shorter regional sectors and smaller airfields.", scale: 0.78, aircraft: "turboprop" },
+  "Light & midsize jet": { blurb: "Quick, comfortable sectors for smaller groups, including shorter runways and smaller airports.", scale: 0.86, aircraft: "jet" },
   "Large jet": { blurb: "Long, fast sectors with a large cabin and room for the whole group.", scale: 1, aircraft: "jet" },
 };
 

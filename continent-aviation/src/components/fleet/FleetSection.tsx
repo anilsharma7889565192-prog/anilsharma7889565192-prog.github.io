@@ -11,8 +11,9 @@ import { CabinPlan } from "./CabinPlan";
 import { GlassPlane } from "./GlassPlane";
 
 type SortKey = "model" | "kind" | "operator" | "seats";
-const KIND_RANK: Record<FleetKind, number> = { "Large jet": 0, Turboprop: 1, Helicopter: 2 };
+const KIND_RANK: Record<FleetKind, number> = { "Large jet": 0, "Light & midsize jet": 1, Turboprop: 2, Helicopter: 3 };
 
+const seatText = (a: FleetAircraft) => (a.minimal || a.seats === undefined ? "Confirmed in quote" : `up to ${a.seats}`);
 const chip = "rounded-full border px-4 py-1.5 text-[0.75rem] font-medium uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b6fb3]";
 
 export function FleetSection() {
@@ -29,10 +30,10 @@ export function FleetSection() {
     const list = fleet.filter((a) =>
       (kind === "All" || a.kind === kind) &&
       (operator === "All" || a.operatorId === operator) &&
-      a.seats >= minSeats &&
-      (!t || `${a.model} ${a.maker} ${a.kind} ${a.operator}`.toLowerCase().includes(t)),
+      (a.seats ?? 0) >= minSeats &&
+      (!t || `${a.model} ${a.maker} ${a.kind} ${a.operator ?? ""}`.toLowerCase().includes(t)),
     );
-    const val = (a: FleetAircraft) => (sort.key === "seats" ? a.seats : sort.key === "kind" ? KIND_RANK[a.kind] : a[sort.key].toLowerCase());
+    const val = (a: FleetAircraft) => (sort.key === "seats" ? a.seats ?? 0 : sort.key === "kind" ? KIND_RANK[a.kind] : (a[sort.key] ?? "").toLowerCase());
     return [...list].sort((a, b) => (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : a.model.localeCompare(b.model)) * sort.dir);
   }, [q, kind, operator, minSeats, sort]);
 
@@ -63,7 +64,7 @@ export function FleetSection() {
         </label>
         <div role="radiogroup" aria-label="Aircraft type" className="flex flex-wrap gap-2">
           {(["All", ...KINDS] as const).map((k) => (
-            <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={cn(chip, kind === k ? "border-[#0b6fb3] bg-[#0b6fb3] text-white" : "border-[#0b6fb3]/25 bg-white text-[#0b6fb3] hover:bg-[#e6f4fd]")}>{k === "All" ? "All" : k === "Large jet" ? "Jets" : k === "Helicopter" ? "Helicopters" : "Turboprop"}</button>
+            <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={cn(chip, kind === k ? "border-[#0b6fb3] bg-[#0b6fb3] text-white" : "border-[#0b6fb3]/25 bg-white text-[#0b6fb3] hover:bg-[#e6f4fd]")}>{k === "All" ? "All" : k === "Large jet" ? "Large jets" : k === "Light & midsize jet" ? "Light & midsize" : k === "Helicopter" ? "Helicopters" : "Turboprop"}</button>
           ))}
         </div>
         <label className="text-[0.78rem] text-grey-deep">
@@ -110,12 +111,12 @@ export function FleetSection() {
                     </td>
                     <th scope="row" className="px-3 py-2 font-normal">
                       <button type="button" onClick={() => pick(a.id, true)} className="text-left font-serif text-[1.25rem] font-semibold leading-tight hover:text-[#0b6fb3] focus-visible:outline-2 focus-visible:outline-[#0b6fb3]">
-                        {a.model}{a.count && a.count > 1 ? <span className="ml-1.5 font-sans text-[0.8rem] font-normal text-grey-deep">x {a.count}</span> : null}
+                        {a.model}{!a.minimal && a.count && a.count > 1 ? <span className="ml-1.5 font-sans text-[0.8rem] font-normal text-grey-deep">x {a.count}</span> : null}
                       </button>
                       <span className="block text-[0.74rem] text-grey-deep sm:hidden">{a.kind}</span>
                     </th>
                     <td className="hidden px-3 py-2 sm:table-cell">{a.kind}</td>
-                    <td className="px-3 py-2 whitespace-nowrap"><span className="inline-flex items-center gap-1.5"><Users size={14} aria-hidden="true" className="text-[#0b6fb3]" />up to {a.seats}</span></td>
+                    <td className="px-3 py-2 whitespace-nowrap"><span className="inline-flex items-center gap-1.5"><Users size={14} aria-hidden="true" className="text-[#0b6fb3]" />{seatText(a)}</span></td>
                     <td className="px-3 py-2 text-right">
                       <button type="button" onClick={() => pick(a.id, true)} className="text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-[#0b6fb3] underline-offset-4 hover:underline">Preview</button>
                     </td>
@@ -143,10 +144,10 @@ export function FleetSection() {
                 <span className="absolute left-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[0.64rem] font-semibold uppercase tracking-[0.12em] text-[#0b6fb3] backdrop-blur">{a.kind}</span>
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <h4 className="font-serif text-[1.55rem] font-semibold leading-tight">{a.model}{a.count && a.count > 1 ? <span className="ml-1.5 font-sans text-[0.8rem] font-normal text-grey-deep">x {a.count}</span> : null}</h4>
-                <p className="mt-0.5 text-[0.8rem] text-grey-deep">{a.maker} · operated by {a.operator}</p>
+                <h4 className="font-serif text-[1.55rem] font-semibold leading-tight">{a.model}{!a.minimal && a.count && a.count > 1 ? <span className="ml-1.5 font-sans text-[0.8rem] font-normal text-grey-deep">x {a.count}</span> : null}</h4>
+                <p className="mt-0.5 text-[0.8rem] text-grey-deep">{a.operator ? `${a.maker} · operated by ${a.operator}` : a.maker}</p>
                 <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-[#0b6fb3]/10 pt-4 text-[0.84rem]">
-                  <div><dt className="text-[0.64rem] uppercase tracking-[0.14em] text-grey-deep">Passengers</dt><dd className="mt-0.5 font-medium">up to {a.seats}</dd></div>
+                  <div><dt className="text-[0.64rem] uppercase tracking-[0.14em] text-grey-deep">Passengers</dt><dd className="mt-0.5 font-medium">{seatText(a)}</dd></div>
                   <div><dt className="text-[0.64rem] uppercase tracking-[0.14em] text-grey-deep">Engines</dt><dd className="mt-0.5 font-medium">{a.engines}</dd></div>
                   {a.perf?.map((f) => <div key={f.label}><dt className="text-[0.64rem] uppercase tracking-[0.14em] text-grey-deep">{f.label}</dt><dd className="mt-0.5 font-medium">{f.value}</dd></div>)}
                 </dl>
@@ -167,11 +168,12 @@ export function FleetSection() {
       <div className="mt-16">
         <p className="eyebrow !text-[#0b6fb3]">Choose by size</p>
         <h3 className="mt-2 font-serif text-[clamp(1.8rem,3.4vw,2.6rem)] leading-tight">Pick a size. See what&apos;s available.</h3>
-        <div role="radiogroup" aria-label="Aircraft size" className="mt-7 grid gap-4 md:grid-cols-3">
+        <div role="radiogroup" aria-label="Aircraft size" className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {KINDS.slice().reverse().map((k, i) => {
             const info = KIND_INFO[k];
             const inKind = fleet.filter((a) => a.kind === k);
-            const max = Math.max(...inKind.map((a) => a.seats)), min = Math.min(...inKind.map((a) => a.seats));
+            const known = inKind.filter((a) => !a.minimal && a.seats !== undefined).map((a) => a.seats as number);
+            const max = Math.max(...known), min = Math.min(...known);
             const active = selected.kind === k;
             return (
               <button key={k} type="button" role="radio" aria-checked={active} onClick={() => pick(inKind[0].id)}
@@ -184,7 +186,7 @@ export function FleetSection() {
                 </div>
                 <div className="relative text-center">
                   <span className="block font-serif text-[1.7rem] font-semibold leading-none">{k}</span>
-                  <span className="mt-1.5 block text-[0.76rem] uppercase tracking-[0.12em] text-white/90">{min === max ? `up to ${max}` : `${min} to ${max}`} passengers · {inKind.length} {inKind.length === 1 ? "type" : "types"}</span>
+                  <span className="mt-1.5 block text-[0.76rem] uppercase tracking-[0.12em] text-white/90">{known.length === 0 ? "Capacity in your quote" : min === max ? `up to ${max} passengers` : `${min} to ${max} passengers`} · {inKind.length} {inKind.length === 1 ? "type" : "types"}</span>
                 </div>
               </button>
             );
@@ -209,25 +211,31 @@ export function FleetSection() {
             <p className="eyebrow !text-[#0b6fb3]">{selected.kind} · {selected.maker}</p>
             <h4 className="mt-1 font-serif text-[2.1rem] font-semibold leading-tight">{selected.model}</h4>
             <dl className="mt-4 grid grid-cols-3 gap-4 text-[0.88rem]">
-              <div><dt className="text-[0.68rem] uppercase tracking-[0.14em] text-grey-deep">Operator</dt><dd className="mt-0.5 font-medium">{selected.operator}</dd></div>
-              <div><dt className="text-[0.68rem] uppercase tracking-[0.14em] text-grey-deep">Passengers</dt><dd className="mt-0.5 font-medium">up to {selected.seats}</dd></div>
-              <div><dt className="text-[0.68rem] uppercase tracking-[0.14em] text-grey-deep">In fleet</dt><dd className="mt-0.5 font-medium">{selected.count ?? 1} aircraft</dd></div>
+              {selected.operator && <div><dt className="text-[0.68rem] uppercase tracking-[0.14em] text-grey-deep">Operator</dt><dd className="mt-0.5 font-medium">{selected.operator}</dd></div>}
+              <div><dt className="text-[0.68rem] uppercase tracking-[0.14em] text-grey-deep">Passengers</dt><dd className="mt-0.5 font-medium">{seatText(selected)}</dd></div>
+              {!selected.minimal && <div><dt className="text-[0.68rem] uppercase tracking-[0.14em] text-grey-deep">In fleet</dt><dd className="mt-0.5 font-medium">{selected.count ?? 1} aircraft</dd></div>}
             </dl>
             <p className="mt-4 text-[0.9rem] text-grey-deep">{KIND_INFO[selected.kind].blurb}{selected.note ? ` ${selected.note}` : ""}</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link href={`/request-a-charter?${new URLSearchParams({ aircraft: enquiryAircraft(selected.kind) }).toString()}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[linear-gradient(180deg,#3db5f2,#0b6fb3)] px-7 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_12px_24px_-12px_rgba(11,111,179,.9)] transition-transform hover:-translate-y-0.5">Request a quote<ArrowRight size={16} aria-hidden="true" /></Link>
-              <Link href="/operators" className="text-[0.78rem] font-semibold uppercase tracking-[0.1em] text-[#0b6fb3] underline-offset-4 hover:underline">About {selected.operator}</Link>
+              {selected.operator && <Link href="/operators" className="text-[0.78rem] font-semibold uppercase tracking-[0.1em] text-[#0b6fb3] underline-offset-4 hover:underline">About {selected.operator}</Link>}
             </div>
           </div>
           <div className="rounded-2xl bg-[#f4f8fb] p-4 lg:col-span-7">
-            <CabinPlan kind={selected.kind} seats={selected.seats} label={`Indicative cabin plan for the ${selected.model}, up to ${selected.seats} passengers`} />
-            <p className="mt-2 text-[0.72rem] text-grey-deep">Indicative cabin plan, up to {selected.seats} passengers (light blue). The operator confirms the actual configuration for your flight.</p>
+            {selected.seats !== undefined ? (
+              <>
+                <CabinPlan kind={selected.kind} seats={selected.seats} label={selected.minimal ? `Indicative cabin plan for the ${selected.model}` : `Indicative cabin plan for the ${selected.model}, up to ${selected.seats} passengers`} />
+                <p className="mt-2 text-[0.72rem] text-grey-deep">{selected.minimal ? "Indicative cabin plan (light blue)." : `Indicative cabin plan, up to ${selected.seats} passengers (light blue).`} The operator confirms the actual configuration for your flight.</p>
+              </>
+            ) : (
+              <p className="py-10 text-center text-[0.9rem] text-grey-deep">The cabin layout for this aircraft is confirmed in your private quote.</p>
+            )}
           </div>
         </div>
       </div>
 
       <p className="mt-6 max-w-3xl text-[0.78rem] leading-relaxed text-grey-deep">
-        Continent Aviation does not own or operate aircraft. Every aircraft above is owned and operated by the named operator. Photographs show the aircraft type and are illustrations, not a promise of a specific aircraft. Availability, configuration and price are confirmed by the operator for your dates.
+        Continent Aviation does not own or operate aircraft. Every aircraft above is owned and operated by an independent operator, named in your private quote where it is not shown above. Photographs show the aircraft type and are illustrations, not a promise of a specific aircraft. Availability, configuration and price are confirmed by the operator for your dates.
         {fleet.some((a) => a.credit) && <> Image credits: {Array.from(new Set(fleet.map((a) => a.credit).filter(Boolean))).join("; ")}. Other photographs are public domain (CC0).</>}
       </p>
     </div>

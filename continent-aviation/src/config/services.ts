@@ -1,6 +1,6 @@
 /** Services we offer. Used by the home page section and the /services page. Photographs are real destinations and venues, never identifiable people. */
 export type Service = {
-  id: string; title: string; summary: string; image: string; imageAlt: string; credit?: string; type: string; provide: string[]; coordinate: string; factors: string; cta: string; params: Record<string, string>;
+  id: string; title: string; summary: string; image: string; imageAlt: string; credit?: string; type: string; provide: string[]; coordinate: string; factors: string; cta: string; params: Record<string, string>; /** Overrides the enquiry link (e.g. a partnership form). */ href?: string;
 };
 
 export const services: Service[] = [
@@ -32,6 +32,15 @@ export const services: Service[] = [
     cta: "Enquire About Event Travel", params: { purpose: "Event / VIP Movement" },
   },
   {
+    id: "film", title: "Film, Music & Production Travel",
+    summary: "Charter coordination for crews, artists and production teams moving between shoots, venues and cities on tight schedules.", image: "/images/services/film.jpg", imageAlt: "Gardens and a stairway at Ramoji Film City in Hyderabad", credit: "Rocky Masum, CC BY-SA 4.0, via Wikimedia Commons",
+    type: "Production teams, artists and crews who need to move people and equipment between locations, often with fixed call times and limited flexibility.",
+    provide: ["Locations and the order of travel", "Shoot, rehearsal or performance dates and call times", "Number of passengers and any key personnel", "Baggage and equipment, including size and weight", "Any security or privacy requirements"],
+    coordinate: "We share the schedule and load with relevant operators and bring back the options that can realistically meet the timings, so your team can compare them in one place.",
+    factors: "Equipment weight and volume, call times, airport access at remote locations and the number of legs are the main factors. Availability and pricing are confirmed by the operator.",
+    cta: "Plan Production Travel", params: { purpose: "Other" },
+  },
+  {
     id: "family", title: "Private Family Journeys",
     summary: "Private journeys for families and individuals: holidays, celebrations and important occasions.", image: "/images/services/family.jpg", imageAlt: "Rocks on Palolem Beach, South Goa, a coastal holiday destination", credit: "Vachary, CC BY-SA 4.0, via Wikimedia Commons",
     type: "Families and individuals travelling for personal reasons, whether for a holiday, a celebration or an important occasion.",
@@ -57,6 +66,15 @@ export const services: Service[] = [
     coordinate: "We check with the operator whether the transfer is feasible. Landing permissions, site suitability and operator approval are confirmed by the operator before any quote is issued.",
     factors: "Distance, the landing site, daylight and weather, passenger and baggage weight, and permissions all affect feasibility and price.",
     cta: "Enquire About a Helicopter Transfer", params: { aircraft: "Helicopter" },
+  },
+  {
+    id: "partners", title: "B2B & Referral Partnerships",
+    summary: "For corporate travel teams, wedding planners, event organisers and travel partners who expect to need charter coordination more than once.", image: "/images/services/b2b.jpg", imageAlt: "Office towers in Hi-Tech City, Hyderabad, at night", credit: "Mohammad Anees Qamar, CC BY 4.0, via Wikimedia Commons",
+    type: "Organisations and professionals who arrange travel for others and want a dependable way to request private charter options for their clients or teams.",
+    provide: ["The kind of travel you coordinate and how often", "Typical routes, group sizes and lead times", "How you would like to work with us", "Your organisation and contact details"],
+    coordinate: "We review your requirements and reply with how we may be able to help. Each charter is still sourced through independent operators and confirmed by them.",
+    factors: "Volume, lead times and the type of journeys determine how we can best support you. Terms are discussed directly.",
+    cta: "Start a Partnership Enquiry", params: {}, href: "/partnerships",
   },
 ];
 

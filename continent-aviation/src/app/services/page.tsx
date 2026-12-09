@@ -5,7 +5,7 @@ import { Breadcrumbs, CtaBand, Disclaimer, enquiryHref } from "@/components/ui";
 import { services } from "@/config/services";
 import { pageMeta } from "@/lib/metadata";
 
-export const metadata = pageMeta("/services", "Services", "Charter coordination for corporate and executive travel, destination weddings, VIP and event travel, private family journeys, multi-city itineraries and helicopter transfers.");
+export const metadata = pageMeta("/services", "Services", "Charter coordination for corporate and executive travel, destination weddings, VIP and event travel, film and production travel, private family journeys, multi-city itineraries, helicopter transfers and B2B partnerships.");
 
 export default function Page() {
   return (
@@ -23,7 +23,7 @@ export default function Page() {
       </section>
 
       <nav aria-label="Services" className="sticky top-[4.5rem] z-30 hidden border-b border-[#0b6fb3]/15 bg-white/95 backdrop-blur lg:top-20 lg:block">
-        <ul className="wrap flex gap-8 py-4 text-[0.74rem] uppercase tracking-[0.14em] text-grey-deep">
+        <ul className="wrap flex flex-wrap gap-x-8 gap-y-2 py-4 text-[0.74rem] uppercase tracking-[0.14em] text-grey-deep">
           {services.map((s) => <li key={s.id}><a href={`#${s.id}`} className="hover:text-[#0b6fb3]">{s.title}</a></li>)}
         </ul>
       </nav>
@@ -47,7 +47,7 @@ export default function Page() {
               </Block>
               <Block title="How we coordinate"><p>{s.coordinate}</p></Block>
               <Block title="What influences aircraft and pricing"><p>{s.factors}</p></Block>
-              <Link href={enquiryHref(s.params)} className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-[linear-gradient(180deg,#3db5f2,#0b6fb3)] px-7 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_12px_24px_-12px_rgba(11,111,179,.9)] transition-transform hover:-translate-y-0.5">{s.cta}<ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link href={s.href ?? enquiryHref(s.params)} className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-[linear-gradient(180deg,#3db5f2,#0b6fb3)] px-7 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_12px_24px_-12px_rgba(11,111,179,.9)] transition-transform hover:-translate-y-0.5">{s.cta}<ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
           </div>
         </section>

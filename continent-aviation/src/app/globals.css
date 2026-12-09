@@ -53,6 +53,7 @@ p { text-wrap: pretty; }
 .eyebrow { font-size: .75rem; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; color: var(--color-gold); }
 .section-ivory .eyebrow { color: var(--color-gold-deep); }
 .display { font-size: clamp(2.9rem, 8.2vw, 6.4rem); line-height: 1.0; font-weight: 400; }
+@media (min-width: 768px) and (max-height: 1000px) { .display.hero-title { font-size: clamp(2.6rem, 8.5vh, 5rem); } }
 .h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
 .h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; }
 .lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; color: rgb(244 248 251 / .82); max-width: 40rem; }

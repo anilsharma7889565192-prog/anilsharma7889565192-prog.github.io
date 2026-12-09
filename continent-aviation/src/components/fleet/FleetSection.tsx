@@ -13,12 +13,14 @@ import { GlassPlane } from "./GlassPlane";
 type SortKey = "model" | "kind" | "operator" | "seats";
 const KIND_RANK: Record<FleetKind, number> = { "Large jet": 0, "Light & midsize jet": 1, Turboprop: 2, Helicopter: 3 };
 
+const isJet = (k: FleetKind) => k === "Large jet" || k === "Light & midsize jet";
+const enquireHref = (a: FleetAircraft) => `/request-a-charter?${new URLSearchParams({ aircraft: enquiryAircraft(a.kind), model: a.model.replace(/ \(Layout [A-Z]\)$/, "") }).toString()}`;
 const seatText = (a: FleetAircraft) => (a.minimal || a.seats === undefined ? "Confirmed in quote" : `up to ${a.seats}`);
 const chip = "rounded-full border px-4 py-1.5 text-[0.75rem] font-medium uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b6fb3]";
 
 export function FleetSection() {
   const [q, setQ] = useState("");
-  const [kind, setKind] = useState<FleetKind | "All">("All");
+  const [kind, setKind] = useState<FleetKind | "Jets" | "All">("All");
   const [operator, setOperator] = useState("All");
   const [minSeats, setMinSeats] = useState(0);
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "kind", dir: 1 });
@@ -28,7 +30,7 @@ export function FleetSection() {
   const rows = useMemo(() => {
     const t = q.trim().toLowerCase();
     const list = fleet.filter((a) =>
-      (kind === "All" || a.kind === kind) &&
+      (kind === "All" || (kind === "Jets" ? isJet(a.kind) : a.kind === kind)) &&
       (operator === "All" || a.operatorId === operator) &&
       (a.seats ?? 0) >= minSeats &&
       (!t || `${a.model} ${a.maker} ${a.kind} ${a.operator ?? ""}`.toLowerCase().includes(t)),
@@ -63,8 +65,8 @@ export function FleetSection() {
           <input value={q} onChange={(e) => setQ(e.target.value)} type="search" placeholder="Search aircraft, maker or operator" className="h-11 w-full rounded-full border border-[#0b6fb3]/25 bg-white pl-10 pr-4 text-[0.92rem] outline-none focus:border-[#0b6fb3] focus:ring-2 focus:ring-[#2aa7e8]/30" />
         </label>
         <div role="radiogroup" aria-label="Aircraft type" className="flex flex-wrap gap-2">
-          {(["All", ...KINDS] as const).map((k) => (
-            <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={cn(chip, kind === k ? "border-[#0b6fb3] bg-[#0b6fb3] text-white" : "border-[#0b6fb3]/25 bg-white text-[#0b6fb3] hover:bg-[#e6f4fd]")}>{k === "All" ? "All" : k === "Large jet" ? "Large jets" : k === "Light & midsize jet" ? "Light & midsize" : k === "Helicopter" ? "Helicopters" : "Turboprop"}</button>
+          {(["All", "Jets", "Turboprop", "Helicopter"] as const).map((k) => (
+            <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={cn(chip, kind === k ? "border-[#0b6fb3] bg-[#0b6fb3] text-white" : "border-[#0b6fb3]/25 bg-white text-[#0b6fb3] hover:bg-[#e6f4fd]")}>{k === "All" ? "All" : k === "Jets" ? "Private jets" : k === "Helicopter" ? "Helicopters" : "Turboprop"}</button>
           ))}
         </div>
         <label className="text-[0.78rem] text-grey-deep">
@@ -115,7 +117,7 @@ export function FleetSection() {
                       </button>
                       <span className="block text-[0.74rem] text-grey-deep sm:hidden">{a.kind}</span>
                     </th>
-                    <td className="hidden px-3 py-2 sm:table-cell">{a.kind}</td>
+                    <td className="hidden px-3 py-2 sm:table-cell">{isJet(a.kind) ? "Private jet" : a.kind}</td>
                     <td className="px-3 py-2 whitespace-nowrap"><span className="inline-flex items-center gap-1.5"><Users size={14} aria-hidden="true" className="text-[#0b6fb3]" />{seatText(a)}</span></td>
                     <td className="px-3 py-2 text-right">
                       <button type="button" onClick={() => pick(a.id, true)} className="text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-[#0b6fb3] underline-offset-4 hover:underline">Preview</button>
@@ -154,7 +156,7 @@ export function FleetSection() {
                 <p className="mt-3 flex-1 text-[0.82rem] text-grey-deep">{a.note ?? KIND_INFO[a.kind].blurb}{!a.perf ? " Range and cruise are given in your quote." : ""}</p>
                 <div className="mt-4 flex items-center justify-between gap-3">
                   <button type="button" onClick={() => pick(a.id, true)} className="text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-[#0b6fb3] underline-offset-4 hover:underline">Preview cabin</button>
-                  <Link href={`/request-a-charter?${new URLSearchParams({ aircraft: enquiryAircraft(a.kind) }).toString()}`} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[#0b6fb3]/30 px-4 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-[#0b6fb3] transition-colors hover:bg-[#e6f4fd]">Request<ArrowRight size={14} aria-hidden="true" /></Link>
+                  <Link href={enquireHref(a)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[#0b6fb3]/30 px-4 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-[#0b6fb3] transition-colors hover:bg-[#e6f4fd]">Enquire About This Aircraft<ArrowRight size={14} aria-hidden="true" /></Link>
                 </div>
               </div>
             </li>
@@ -217,7 +219,7 @@ export function FleetSection() {
             </dl>
             <p className="mt-4 text-[0.9rem] text-grey-deep">{KIND_INFO[selected.kind].blurb}{selected.note ? ` ${selected.note}` : ""}</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Link href={`/request-a-charter?${new URLSearchParams({ aircraft: enquiryAircraft(selected.kind) }).toString()}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[linear-gradient(180deg,#3db5f2,#0b6fb3)] px-7 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_12px_24px_-12px_rgba(11,111,179,.9)] transition-transform hover:-translate-y-0.5">Request a quote<ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link href={enquireHref(selected)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[linear-gradient(180deg,#3db5f2,#0b6fb3)] px-7 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_12px_24px_-12px_rgba(11,111,179,.9)] transition-transform hover:-translate-y-0.5">Enquire About This Aircraft<ArrowRight size={16} aria-hidden="true" /></Link>
               {selected.operator && <Link href="/operators" className="text-[0.78rem] font-semibold uppercase tracking-[0.1em] text-[#0b6fb3] underline-offset-4 hover:underline">About {selected.operator}</Link>}
             </div>
           </div>

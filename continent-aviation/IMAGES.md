@@ -27,6 +27,7 @@ and avoid identifiable operator livery or logos unless you have permission.
 | `public/images/services/family.jpg` | Rocks on Palolem Beach, South Goa | CC BY-SA 4.0, Vachary | yes (Services page) |
 | `public/images/services/multi-city.jpg` | Amber Fort through a window | CC BY-SA 4.0, PRITAMDUTTA20 | yes (Services page) |
 | `public/images/services/helicopter.jpg` | Light helicopter over open countryside | Public domain, Thomas C. Gray | no (credited anyway) |
+| `public/images/hero-jet-real.webp` | Embraer Legacy 600 G-LEGC in flight, cut out from the sky and rotated for the home fly-by | CC BY-SA 2.0, Alan Wilson | yes (home hero) |
 | `public/images/services/film.jpg` | Ramoji Film City gardens | CC BY-SA 4.0, Rocky Masum | yes (Services page) |
 | `public/images/services/b2b.jpg` | Hi-Tech City at night, Hyderabad | CC BY 4.0, Mohammad Anees Qamar | yes (Services page) |
 

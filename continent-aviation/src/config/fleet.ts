@@ -47,8 +47,8 @@ const fromOperators: FleetAircraft[] = operators.flatMap((o) =>
   o.aircraft.map((a): FleetAircraft => {
     const m = META[a.model];
     return {
-      id: m.id, model: a.model, maker: m.maker, kind: kindOf(a.category), operatorId: o.id, operator: o.name,
-      seats: a.seats, count: a.count, note: a.note, image: m.image, imageAlt: m.alt, credit: m.credit, engines: m.engines, perf: m.perf,
+      id: m.id, model: a.model, maker: m.maker, kind: kindOf(a.category), operatorId: "", operator: "",
+      seats: a.seats, note: a.note, image: m.image, imageAlt: m.alt, credit: m.credit, engines: m.engines, perf: m.perf,
     };
   }),
 );

@@ -31,7 +31,7 @@ export function GlassPlane({ kind, scale, active }: { kind: FleetKind; scale: nu
             <circle cx="120" cy="120" r="11" fillOpacity=".5" />
           </>
         )}
-        {kind === "Large jet" && (
+        {(kind === "Large jet" || kind === "Light & midsize jet") && (
           <>
             <path d="M18 75 L2 52 L2 98 Z" />
             <path d="M120 75 L62 6 L88 4 L170 75 L88 146 L62 144 Z" />

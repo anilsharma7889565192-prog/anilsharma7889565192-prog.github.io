@@ -2,7 +2,7 @@ import { Breadcrumbs, CtaBand, Disclaimer } from "@/components/ui";
 import { FleetSection } from "@/components/fleet/FleetSection";
 import { pageMeta } from "@/lib/metadata";
 
-export const metadata = pageMeta("/fleet", "Fleet: Private Jets and Helicopters", "Search the private jets, turboprops and helicopters we arrange through our partner operators in India, filter by type, operator and size, and preview each cabin.");
+export const metadata = pageMeta("/fleet", "Fleet: Private Jets and Helicopters", "Search the private jets, turboprops and helicopters we arrange through DGCA-approved operators in India, filter by type, operator and size, and preview each cabin.");
 
 export default function Page() {
   return (

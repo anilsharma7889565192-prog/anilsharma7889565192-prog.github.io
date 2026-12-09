@@ -43,10 +43,11 @@ export function HeroFlyby({ children }: { children: React.ReactNode }) {
         <img src="/images/sky.jpg" alt="" aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,40,80,.62)_0%,rgba(4,40,80,.1)_40%,rgba(4,40,80,.4)_100%)]" aria-hidden="true" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={jet} src="/images/hero-jet.webp" alt="" aria-hidden="true" width={1500} height={424}
+        <img ref={jet} src="/images/hero-jet-real.webp" alt="" aria-hidden="true" width={1500} height={553}
           className="pointer-events-none absolute left-[75%] top-[14%] z-[3] hidden h-auto w-[min(1000px,86vw)] origin-[50%_60%] will-change-transform md:block"
           style={{ transform: "translate(-50%,-50%) scale(.5)", filter: "drop-shadow(0 26px 30px rgba(3,30,70,.35))" }} />
         {children}
+        <p className="absolute bottom-3 right-4 z-10 hidden max-w-[22rem] text-right text-[0.65rem] leading-snug text-white/70 md:block">Photo: Embraer Legacy 600, Alan Wilson, CC BY-SA 2.0, via Wikimedia Commons</p>
       </div>
     </section>
   );

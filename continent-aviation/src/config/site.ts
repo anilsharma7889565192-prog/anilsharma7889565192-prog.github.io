@@ -49,7 +49,6 @@ export const nav = [
 ] as const;
 
 export const menuExtra = [
-  { href: "/operators", label: "Operators and Aircraft" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/airports", label: "Airports and Routes" },
   { href: "/insights", label: "Insights" },
@@ -59,7 +58,6 @@ export const menuExtra = [
 export const footerNav = [
   { href: "/fleet", label: "Fleet" },
   { href: "/services", label: "Services" },
-  { href: "/operators", label: "Operators and Aircraft" },
   { href: "/how-we-quote", label: "How We Quote" },
   { href: "/pricing-explained", label: "Pricing Explained" },
   { href: "/airports", label: "Airports and Routes" },

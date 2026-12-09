@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Disclaimer, GlobeCta, SectionHead } from "@/components/ui";
 import { EnquiryBar } from "@/components/EnquiryBar";
 import { HeroFlyby } from "@/components/HeroFlyby";
@@ -7,7 +7,6 @@ import { FleetSection } from "@/components/fleet/FleetSection";
 import Image from "next/image";
 import { Faq } from "@/components/Faq";
 import { ScrollJourney } from "@/components/ScrollJourney";
-import { operators } from "@/config/operators";
 import { services } from "@/config/services";
 import { pageMeta } from "@/lib/metadata";
 
@@ -183,31 +182,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* A2 — Partners */}
-      <section className="bg-[#f4f8fb] py-16 text-midnight md:py-24" aria-labelledby="partners-h">
+      {/* A2 — Approved operators */}
+      <section className="bg-[#f4f8fb] py-14 text-midnight md:py-20" aria-labelledby="approved-h">
         <div className="wrap">
-          <div className="max-w-3xl">
-            <p className="eyebrow !text-[#0b6fb3]">Our Partners</p>
-            <h2 id="partners-h" className="h2 mt-3 !text-midnight">The operators who fly you.</h2>
-            <p className="mt-4 text-grey-deep">We arrange your charter with independent aviation operators. Each quote names the operator and the aircraft, and the operator confirms availability, price and terms.</p>
+          <div className="mx-auto max-w-3xl rounded-3xl border border-[#0b6fb3]/15 bg-white px-7 py-9 text-center shadow-[0_18px_40px_-30px_rgba(11,111,179,.6)] md:px-12">
+            <ShieldCheck size={34} aria-hidden="true" className="mx-auto text-[#0b6fb3]" />
+            <p className="eyebrow mt-4 !text-[#0b6fb3]">Approved operators</p>
+            <h2 id="approved-h" className="h2 mt-3 !text-midnight">Our operators are DGCA approved.</h2>
+            <p className="mt-4 text-grey-deep">Every charter we arrange is flown by an independent operator approved by India&rsquo;s Directorate General of Civil Aviation (DGCA). The operator confirms the aircraft, availability, price and terms in your private quote.</p>
           </div>
-          <ul className="mt-12 grid gap-6 md:grid-cols-2">
-            {operators.map((o) => (
-              <li key={o.id} className="flex flex-col rounded-3xl border border-[#0b6fb3]/15 bg-[#f4f8fb] p-7 shadow-[0_18px_40px_-30px_rgba(11,111,179,.6)] md:p-9">
-                <div className="flex h-20 items-center rounded-2xl bg-white px-6">
-                  <Image src={o.id === "arrow" ? "/images/partners/arrow-aircraft.png" : "/images/partners/gmr-aviation.png"} alt={`${o.name} logo`} width={o.id === "arrow" ? 127 : 204} height={o.id === "arrow" ? 78 : 43} className="h-auto max-h-14 w-auto" />
-                </div>
-                <h3 className="mt-6 font-serif text-[2rem] font-semibold leading-tight">{o.name}</h3>
-                <p className="mt-3 text-[0.95rem] text-grey-deep">{o.summary}</p>
-                <p className="mt-3 text-[0.88rem]"><strong className="font-medium">Base:</strong> <span className="text-grey-deep">{o.base}</span></p>
-                <ul className="mt-5 flex flex-wrap gap-2" aria-label={`Aircraft operated by ${o.name}`}>
-                  {o.aircraft.map((a) => <li key={a.model} className="rounded-full border border-[#0b6fb3]/25 bg-white px-3 py-1 text-[0.76rem] text-[#0b6fb3]">{a.model}</li>)}
-                </ul>
-                <Link href={`/operators#${o.id}`} className="link-arrow mt-7 !text-[#0b6fb3]">Operator details<ArrowRight size={14} aria-hidden="true" /></Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 max-w-3xl text-[0.78rem] text-grey-deep">Logos and names belong to their respective owners. Continent Aviation is an independent charter arranger and is not owned by, or an agent of, either operator.</p>
         </div>
       </section>
 

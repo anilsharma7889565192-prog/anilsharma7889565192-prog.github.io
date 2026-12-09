@@ -2,7 +2,7 @@ import { Breadcrumbs, CtaBand, Disclaimer } from "@/components/ui";
 import { FleetSection } from "@/components/fleet/FleetSection";
 import { pageMeta } from "@/lib/metadata";
 
-export const metadata = pageMeta("/fleet", "Fleet: Private Jets and Helicopters", "Search the private jets, turboprops and helicopters we arrange through our partner operators in India, filter by type, operator and size, and preview each cabin.");
+export const metadata = pageMeta("/fleet", "Fleet: Private Jets and Helicopters", "Search the private jets, turboprops and helicopters we arrange through DGCA-approved operators in India, filter by type, operator and size, and preview each cabin.");
 
 export default function Page() {
   return (
@@ -15,7 +15,7 @@ export default function Page() {
           <Breadcrumbs trail={[{ label: "Fleet" }]} />
           <p className="eyebrow mt-8 !text-white">Our Fleet</p>
           <h1 className="h2 mt-3 max-w-3xl !text-[clamp(2.4rem,6vw,4.6rem)]">Private jets and helicopters, through our operators.</h1>
-          <p className="lead mt-5 max-w-2xl !text-white/90">Search and filter the aircraft available through our partner operators, then preview the cabin. The operator confirms availability and price for your dates.</p>
+          <p className="lead mt-5 max-w-2xl !text-white/90">Search and filter the aircraft available through our DGCA-approved operators, then preview the cabin. The operator confirms availability and price for your dates.</p>
         </div>
       </section>
 

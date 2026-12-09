@@ -2,6 +2,7 @@ import Link from "next/link";
 
 export const faqs = [
   { q: "Does Continent Aviation own or operate aircraft?", a: "No. We coordinate charter enquiries and arrange options through independent aviation operators. The operator named in your quote is responsible for the flight." },
+  { q: "Are the operators DGCA approved?", a: "Yes. We arrange charters only through operators approved by India's Directorate General of Civil Aviation (DGCA)." },
   { q: "How does a quote work?", a: "You send an enquiry with your route, date and passengers. We check with the operator and send you a private quote on a link only you hold, valid for 48 hours." },
   { q: "Who do I pay, and when is a charter confirmed?", a: "No payment is taken on this website. You pay the operator directly, and nothing is booked until the operator confirms it to you." },
   { q: "Can you arrange helicopter transfers?", a: "Yes, where a suitable landing site and the required permissions are in place. The operator confirms feasibility, including weather and daylight, before any quote is issued." },

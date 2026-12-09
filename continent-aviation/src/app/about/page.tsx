@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CtaBand, Disclaimer, PageHero, SectionHead } from "@/components/ui";
@@ -40,6 +41,10 @@ export default function Page() {
         <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">
             <SectionHead eyebrow="Founder" title="Darsh Yadav, Founder." />
+            <figure className="mt-8 max-w-[19rem] overflow-hidden rounded-[1.75rem] border border-midnight/10 bg-white shadow-[0_18px_50px_-20px_rgba(11,111,179,0.35)]">
+              <Image src="/images/team/darsh-yadav.jpg" alt="Darsh Yadav, Founder of Continent Aviation" width={900} height={1055} sizes="(min-width: 1024px) 304px, 80vw" className="h-auto w-full" />
+              <figcaption className="px-5 py-3 text-[0.8rem] tracking-wide text-grey-deep">Darsh Yadav · Founder</figcaption>
+            </figure>
           </div>
           <div id="founder-h" className="space-y-6 text-[1.1rem] text-midnight/85 lg:col-span-7 lg:pt-3">
             <p><strong className="font-semibold text-midnight">Darsh Yadav is the Founder of Continent Aviation</strong>, driven by a vision to make private aviation more accessible, seamless, and convenient. With a focus on simplifying private jet and helicopter charter arrangements, he is building Continent Aviation around a client-first approach, connecting travellers with suitable aviation solutions through a trusted network of operators.</p>

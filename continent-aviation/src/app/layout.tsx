@@ -44,6 +44,7 @@ const orgJsonLd = {
   name: site.name,
   url: site.url,
   description: "Private jet and helicopter charter arrangements through independent aviation operators.",
+  founder: { "@type": "Person", name: "Darsh Yadav" },
   ...(site.contact.email ? { email: site.contact.email } : {}),
   ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
   ...(Object.values(site.social).some(Boolean) ? { sameAs: Object.values(site.social).filter(Boolean) } : {}),

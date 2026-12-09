@@ -23,6 +23,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 export function EnquiryForm({ deliveryReady, isProduction, fallback, defaults }: { deliveryReady: boolean; isProduction: boolean; fallback: Fallback; defaults?: { email: string; fullName: string; phone: string; company: string } }) {
   const params = useSearchParams();
+  const modelOfInterest = (params.get("model") ?? "").replace(/[^\w .\-\/&]/g, "").slice(0, 80);
   const pick = <T extends readonly string[]>(key: string, list: T): T[number] | undefined => {
     const v = params.get(key);
     return v && (list as readonly string[]).includes(v) ? v : undefined;
@@ -265,7 +266,7 @@ export function EnquiryForm({ deliveryReady, isProduction, fallback, defaults }:
             )}
           </Field>
           <Field name="notes" label="Additional notes" optional error={errors.notes}>
-            {(p) => <textarea {...p} name="notes" rows={5} maxLength={3000} className="input" />}
+            {(p) => <textarea {...p} name="notes" rows={5} maxLength={3000} defaultValue={modelOfInterest ? `Aircraft of interest: ${modelOfInterest}` : undefined} className="input" />}
           </Field>
         </div>
       </section>
